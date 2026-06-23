@@ -31,7 +31,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
-          className="font-display text-[clamp(2.5rem,8vw,6.5rem)] font-bold leading-[0.95] text-gradient-silver"
+          className="font-display text-[clamp(2.5rem,8vw,6.5rem)] font-bold leading-[0.95] text-gradient-aurora"
         >
           {BRAND.title}
         </motion.h1>

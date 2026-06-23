@@ -31,17 +31,28 @@ export type Pillar = {
   glowClass: string;
 };
 
-export const PILLARS: Pillar[] = [
+import openclawAsset from "@/assets/openclaw.png.asset.json";
+import claudeAsset from "@/assets/claude.png.asset.json";
+import geminiAsset from "@/assets/gemini.png.asset.json";
+
+export const LOGOS = {
+  openclaw: openclawAsset.url,
+  claude: claudeAsset.url,
+  gemini: geminiAsset.url,
+};
+
+export const PILLARS: (Pillar & { logo: string })[] = [
   {
     day: 1,
     date: "10 July",
     mentor: "Mubashir",
     tool: "OpenClaw",
     logoPlaceholder: "<<upload>>",
+    logo: openclawAsset.url,
     outcome: "Build autonomous AI agents that act, not just answer.",
     duration: "Day 1 · 3 hours",
-    color: "#00E5CC",
-    colorSoft: "#01AC9C",
+    color: "#FF4D4D",
+    colorSoft: "#C13838",
     glowClass: "pillar-1-glow",
   },
   {
@@ -50,6 +61,7 @@ export const PILLARS: Pillar[] = [
     mentor: "Ali Asgar",
     tool: "Claude AI",
     logoPlaceholder: "<<upload>>",
+    logo: claudeAsset.url,
     outcome: "Master long-context reasoning and production-grade prompt design.",
     duration: "Day 2 · 3 hours",
     color: "#D97757",
@@ -60,8 +72,9 @@ export const PILLARS: Pillar[] = [
     day: 3,
     date: "12 July",
     mentor: "Abdul Khadar",
-    tool: "Google Omni",
+    tool: "Google Gemini",
     logoPlaceholder: "<<upload>>",
+    logo: geminiAsset.url,
     outcome: "Ship multimodal workflows across text, vision and voice.",
     duration: "Day 3 · 3 hours",
     color: "#4285F4",

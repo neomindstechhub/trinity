@@ -1,106 +1,171 @@
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Environment, Sparkles } from "@react-three/drei";
+import { Float, Environment, Sparkles, useTexture } from "@react-three/drei";
 import { EffectComposer, Bloom, ChromaticAberration, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
-import { PILLARS } from "@/lib/trinity";
+import { PILLARS, LOGOS } from "@/lib/trinity";
 
 function TrinityCore() {
   const ref = useRef<THREE.Mesh>(null!);
-  useFrame((_, dt) => {
-    if (!ref.current) return;
-    ref.current.rotation.y += dt * 0.15;
-    ref.current.rotation.x += dt * 0.05;
+  const glowRef = useRef<THREE.Mesh>(null!);
+  useFrame(({ clock }, dt) => {
+    if (ref.current) {
+      ref.current.rotation.y += dt * 0.18;
+      ref.current.rotation.x += dt * 0.06;
+    }
+    if (glowRef.current) {
+      const s = 1 + Math.sin(clock.getElapsedTime() * 1.4) * 0.04;
+      glowRef.current.scale.set(s, s, s);
+    }
   });
   return (
-    <Float speed={1.1} rotationIntensity={0.4} floatIntensity={0.6}>
+    <Float speed={1.2} rotationIntensity={0.35} floatIntensity={0.5}>
       <mesh ref={ref}>
-        <icosahedronGeometry args={[1.15, 1]} />
+        <icosahedronGeometry args={[0.95, 1]} />
         <meshPhysicalMaterial
-          color="#0E141B"
+          color="#0B1118"
           metalness={1}
-          roughness={0.18}
+          roughness={0.12}
           clearcoat={1}
-          clearcoatRoughness={0.1}
+          clearcoatRoughness={0.08}
           reflectivity={1}
-          envMapIntensity={1.4}
+          envMapIntensity={1.8}
         />
       </mesh>
-      <mesh scale={1.02}>
-        <icosahedronGeometry args={[1.15, 1]} />
-        <meshBasicMaterial color="#D6DEE8" wireframe transparent opacity={0.08} />
+      <mesh scale={1.015}>
+        <icosahedronGeometry args={[0.95, 1]} />
+        <meshBasicMaterial color="#D6DEE8" wireframe transparent opacity={0.1} />
+      </mesh>
+      <mesh ref={glowRef}>
+        <sphereGeometry args={[1.15, 32, 32]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.04} />
       </mesh>
     </Float>
   );
 }
 
-function Ring({ radius, color, tilt, speed }: { radius: number; color: string; tilt: [number, number, number]; speed: number }) {
-  const ref = useRef<THREE.Mesh>(null!);
-  useFrame((_, dt) => {
-    if (!ref.current) return;
-    ref.current.rotation.z += dt * speed;
-  });
+function Ring({ radius, color, tilt }: { radius: number; color: string; tilt: [number, number, number] }) {
   return (
-    <mesh ref={ref} rotation={tilt}>
-      <torusGeometry args={[radius, 0.006, 16, 200]} />
-      <meshBasicMaterial color={color} transparent opacity={0.55} />
-    </mesh>
+    <group rotation={tilt}>
+      <mesh>
+        <torusGeometry args={[radius, 0.004, 16, 220]} />
+        <meshBasicMaterial color={color} transparent opacity={0.35} toneMapped={false} />
+      </mesh>
+      <mesh>
+        <torusGeometry args={[radius, 0.018, 16, 220]} />
+        <meshBasicMaterial color={color} transparent opacity={0.08} toneMapped={false} />
+      </mesh>
+    </group>
   );
 }
 
-function Orbiter({ radius, color, speed, offset }: { radius: number; color: string; speed: number; offset: number }) {
-  const ref = useRef<THREE.Mesh>(null!);
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
+function LogoOrbit({
+  radius,
+  color,
+  speed,
+  offset,
+  tilt,
+  logoUrl,
+}: {
+  radius: number;
+  color: string;
+  speed: number;
+  offset: number;
+  tilt: [number, number, number];
+  logoUrl: string;
+}) {
+  const groupRef = useRef<THREE.Group>(null!);
+  const billboardRef = useRef<THREE.Group>(null!);
+  const haloRef = useRef<THREE.Mesh>(null!);
+  const texture = useTexture(logoUrl);
+
+  useFrame(({ clock, camera }) => {
     const t = clock.getElapsedTime() * speed + offset;
-    ref.current.position.set(Math.cos(t) * radius, Math.sin(t * 0.6) * radius * 0.18, Math.sin(t) * radius);
+    if (groupRef.current) {
+      groupRef.current.position.set(Math.cos(t) * radius, 0, Math.sin(t) * radius);
+    }
+    if (billboardRef.current) {
+      billboardRef.current.lookAt(camera.position);
+    }
+    if (haloRef.current) {
+      const m = haloRef.current.material as THREE.MeshBasicMaterial;
+      m.opacity = 0.35 + Math.sin(clock.getElapsedTime() * 2 + offset) * 0.15;
+    }
   });
+
   return (
-    <mesh ref={ref}>
-      <sphereGeometry args={[0.04, 16, 16]} />
-      <meshBasicMaterial color={color} toneMapped={false} />
-    </mesh>
+    <group rotation={tilt}>
+      <group ref={groupRef}>
+        <group ref={billboardRef}>
+          {/* soft halo */}
+          <mesh ref={haloRef}>
+            <circleGeometry args={[0.32, 48]} />
+            <meshBasicMaterial color={color} transparent opacity={0.4} toneMapped={false} blending={THREE.AdditiveBlending} depthWrite={false} />
+          </mesh>
+          {/* logo plate */}
+          <mesh position={[0, 0, 0.001]}>
+            <planeGeometry args={[0.42, 0.42]} />
+            <meshBasicMaterial map={texture} transparent toneMapped={false} depthWrite={false} />
+          </mesh>
+        </group>
+      </group>
+    </group>
   );
 }
 
 function Scene() {
-  const ringTilts: [number, number, number][] = useMemo(
+  // three distinct orbital planes — "3 lines"
+  const orbits = useMemo(
     () => [
-      [Math.PI / 2.6, 0, 0],
-      [Math.PI / 1.9, Math.PI / 4, 0],
-      [Math.PI / 2.2, -Math.PI / 4, 0],
+      { tilt: [Math.PI / 2.2, 0, 0] as [number, number, number], radius: 1.9 },
+      { tilt: [Math.PI / 2.6, 0, Math.PI / 3] as [number, number, number], radius: 2.35 },
+      { tilt: [Math.PI / 2.9, 0, -Math.PI / 3] as [number, number, number], radius: 2.8 },
     ],
     [],
   );
+
+  // Map by tool: OpenClaw red, Claude orange, Gemini blue
+  const trio = [
+    { logo: LOGOS.openclaw, color: "#FF4D4D", speed: 0.55 },
+    { logo: LOGOS.claude, color: "#D97757", speed: 0.45 },
+    { logo: LOGOS.gemini, color: "#4285F4", speed: 0.38 },
+  ];
 
   return (
     <>
       <color attach="background" args={["#040608"]} />
       <fog attach="fog" args={["#040608", 6, 14]} />
-      <ambientLight intensity={0.25} />
+      <ambientLight intensity={0.3} />
       <directionalLight position={[5, 4, 5]} intensity={1.4} color="#F5F7FA" />
-      <directionalLight position={[-4, -2, -3]} intensity={0.5} color="#4285F4" />
-      <pointLight position={[0, 0, 0]} intensity={1.2} color="#D6DEE8" distance={6} />
+      <directionalLight position={[-4, -2, -3]} intensity={0.6} color="#4285F4" />
+      <pointLight position={[0, 0, 0]} intensity={1.4} color="#D6DEE8" distance={6} />
 
       <TrinityCore />
 
-      {PILLARS.map((p, i) => (
-        <group key={p.tool}>
-          <Ring radius={2 + i * 0.35} color={p.color} tilt={ringTilts[i]} speed={0.15 + i * 0.05} />
-          <Orbiter radius={2 + i * 0.35} color={p.color} speed={0.4 + i * 0.08} offset={i * 2.1} />
+      {orbits.map((o, i) => (
+        <group key={i}>
+          <Ring radius={o.radius} color={trio[i].color} tilt={o.tilt} />
+          <LogoOrbit
+            radius={o.radius}
+            color={trio[i].color}
+            speed={trio[i].speed}
+            offset={i * ((Math.PI * 2) / 3)}
+            tilt={o.tilt}
+            logoUrl={trio[i].logo}
+          />
         </group>
       ))}
 
-      <Sparkles count={60} scale={[8, 6, 8]} size={1.6} speed={0.25} color="#D6DEE8" opacity={0.6} />
+      <Sparkles count={80} scale={[9, 7, 9]} size={1.8} speed={0.3} color="#D6DEE8" opacity={0.55} />
 
       <Suspense fallback={null}>
         <Environment preset="city" />
       </Suspense>
 
       <EffectComposer multisampling={0}>
-        <Bloom intensity={0.7} luminanceThreshold={0.2} luminanceSmoothing={0.9} mipmapBlur />
-        <ChromaticAberration offset={new THREE.Vector2(0.0008, 0.0008)} radialModulation={false} modulationOffset={0} />
-        <Vignette eskil={false} offset={0.2} darkness={0.85} />
+        <Bloom intensity={1.05} luminanceThreshold={0.15} luminanceSmoothing={0.9} mipmapBlur />
+        <ChromaticAberration offset={new THREE.Vector2(0.0009, 0.0009)} radialModulation={false} modulationOffset={0} />
+        <Vignette eskil={false} offset={0.18} darkness={0.88} />
       </EffectComposer>
     </>
   );
@@ -109,8 +174,8 @@ function Scene() {
 export function Hero3D() {
   return (
     <Canvas
-      dpr={[1, 1.6]}
-      camera={{ position: [0, 0.3, 5.2], fov: 45 }}
+      dpr={[1, 1.8]}
+      camera={{ position: [0, 0.4, 5.4], fov: 45 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0 }}
     >
