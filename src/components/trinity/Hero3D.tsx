@@ -21,7 +21,7 @@ function TrinityCore() {
   return (
     <Float speed={1.2} rotationIntensity={0.35} floatIntensity={0.5}>
       <mesh ref={ref}>
-        <icosahedronGeometry args={[0.95, 1]} />
+        <icosahedronGeometry args={[0.55, 1]} />
         <meshPhysicalMaterial
           color="#0B1118"
           metalness={1}
@@ -33,12 +33,12 @@ function TrinityCore() {
         />
       </mesh>
       <mesh scale={1.015}>
-        <icosahedronGeometry args={[0.95, 1]} />
-        <meshBasicMaterial color="#D6DEE8" wireframe transparent opacity={0.1} />
+        <icosahedronGeometry args={[0.55, 1]} />
+        <meshBasicMaterial color="#D6DEE8" wireframe transparent opacity={0.06} />
       </mesh>
       <mesh ref={glowRef}>
-        <sphereGeometry args={[1.15, 32, 32]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={0.04} />
+        <sphereGeometry args={[0.7, 32, 32]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.035} />
       </mesh>
     </Float>
   );
@@ -99,12 +99,12 @@ function LogoOrbit({
         <group ref={billboardRef}>
           {/* soft halo */}
           <mesh ref={haloRef}>
-            <circleGeometry args={[0.32, 48]} />
+            <circleGeometry args={[0.22, 48]} />
             <meshBasicMaterial color={color} transparent opacity={0.4} toneMapped={false} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
           {/* logo plate */}
           <mesh position={[0, 0, 0.001]}>
-            <planeGeometry args={[0.42, 0.42]} />
+            <planeGeometry args={[0.28, 0.28]} />
             <meshBasicMaterial map={texture} transparent toneMapped={false} depthWrite={false} />
           </mesh>
         </group>
@@ -114,12 +114,12 @@ function LogoOrbit({
 }
 
 function Scene() {
-  // three distinct orbital planes — "3 lines"
+  // three orbits — large enough to FRAME the title, not cross through it
   const orbits = useMemo(
     () => [
-      { tilt: [Math.PI / 2.2, 0, 0] as [number, number, number], radius: 1.9 },
-      { tilt: [Math.PI / 2.6, 0, Math.PI / 3] as [number, number, number], radius: 2.35 },
-      { tilt: [Math.PI / 2.9, 0, -Math.PI / 3] as [number, number, number], radius: 2.8 },
+      { tilt: [Math.PI / 2.15, 0, 0] as [number, number, number], radius: 3.2 },
+      { tilt: [Math.PI / 2.4, 0, Math.PI / 5] as [number, number, number], radius: 3.9 },
+      { tilt: [Math.PI / 2.7, 0, -Math.PI / 5] as [number, number, number], radius: 4.6 },
     ],
     [],
   );
@@ -175,7 +175,7 @@ export function Hero3D() {
   return (
     <Canvas
       dpr={[1, 1.8]}
-      camera={{ position: [0, 0.4, 5.4], fov: 45 }}
+      camera={{ position: [0, 0.5, 8], fov: 42 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0 }}
     >

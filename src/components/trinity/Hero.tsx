@@ -13,7 +13,8 @@ export function Hero() {
         </Suspense>
       </div>
 
-      {/* gradient mask */}
+      {/* readability scrim — keeps title legible against orbiting scene */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_55%,rgba(4,6,8,0.78),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#040608]" />
 
       <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col items-center justify-center px-6 text-center">
