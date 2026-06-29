@@ -76,21 +76,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "Trinity Bootcamp — 3 Minds · 3 Days · One Future" },
+      { name: "description", content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. Three mentors, three days, three AI tools — converging into one future. 17–19 July 2026." },
+      { name: "theme-color", content: "#000000" },
+      /* PWA */
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Trinity" },
+      { name: "application-name", content: "Trinity Bootcamp" },
+      { name: "msapplication-TileColor", content: "#000000" },
+      { name: "msapplication-TileImage", content: "/logo.PNG" },
+      /* OG */
+      { property: "og:title", content: "Trinity Bootcamp — 3 Minds · 3 Days · One Future" },
+      { property: "og:description", content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. 17–19 July 2026." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { property: "og:image", content: "/logo.PNG" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Trinity Bootcamp" },
+      { name: "twitter:image", content: "/logo.PNG" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "icon", type: "image/png", href: "/logo.PNG" },
+      { rel: "apple-touch-icon", href: "/logo.PNG" },
+      { rel: "apple-touch-startup-image", href: "/logo.PNG" },
     ],
   }),
   shellComponent: RootShell,
@@ -115,6 +127,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // SW registration is best-effort — silently ignore failures
+      });
+    }
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

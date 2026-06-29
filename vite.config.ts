@@ -12,4 +12,6 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Use Vercel Edge Runtime — compatible with the fetch/Request/Response handler format
+  nitro: { preset: "vercel" },
 });

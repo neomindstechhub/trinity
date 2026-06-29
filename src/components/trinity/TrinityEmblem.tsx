@@ -68,13 +68,20 @@ export function TrinityEmblem({ size = 520, className = "" }: Props) {
         const rad = (angle * Math.PI) / 180;
         const r1 = 285;
         const r2 = i % 5 === 0 ? 295 : 290;
+        
+        // Round coordinates to 4 decimal places to prevent SSR vs Client hydration mismatches
+        const x1 = parseFloat((cx + Math.cos(rad) * r1).toFixed(4));
+        const y1 = parseFloat((cy + Math.sin(rad) * r1).toFixed(4));
+        const x2 = parseFloat((cx + Math.cos(rad) * r2).toFixed(4));
+        const y2 = parseFloat((cy + Math.sin(rad) * r2).toFixed(4));
+        
         return (
           <line
             key={i}
-            x1={cx + Math.cos(rad) * r1}
-            y1={cy + Math.sin(rad) * r1}
-            x2={cx + Math.cos(rad) * r2}
-            y2={cy + Math.sin(rad) * r2}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
             stroke="rgba(180,190,210,0.22)"
             strokeWidth={1}
           />
@@ -84,8 +91,9 @@ export function TrinityEmblem({ size = 520, className = "" }: Props) {
       {/* Arcs */}
       {ARCS.map((a, idx) => {
         const C = 2 * Math.PI * a.r;
-        const dash = C * 0.32;
-        const gap = C - dash;
+        // Round to 4 decimal places to prevent SSR vs Client hydration mismatches
+        const dash = parseFloat((C * 0.32).toFixed(4));
+        const gap = parseFloat((C - dash).toFixed(4));
         const dashArray = `${dash} ${gap}`;
         const spin = reduced
           ? {}

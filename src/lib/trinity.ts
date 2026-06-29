@@ -1,27 +1,32 @@
 export const BRAND = {
   title: "TRINITY BOOTCAMP",
   subtitle: "3 Minds · 3 Days · One Future",
-  dates: "10–12 July 2026",
+  dates: "17–19 July 2026",
   org: "NeoMinds Tech Hub",
 };
 
 export const PLACEHOLDERS = {
-  scheduleTimes: "<<insert times>>",
-  venue: "<<insert venue>>",
-  platform: "<<insert platform>>",
-  email: "<<insert email>>",
-  phone: "<<insert phone>>",
-  socials: "<<insert links>>",
+  venue: "Moguls Court, Basheerbagh, Hyderabad",
+  email: "support@neomindstechhub.com",
+  phone: "+91 9515654804",
+  socials: "neomindstechhub",
   neomindsLogo: "<<upload>>",
   heroVideo: "<<url>>",
   webhook: "<<insert webhook>>",
   razorpayKey: "<<insert key>>",
 };
 
+export const SESSIONS = {
+  morning: { label: "Morning", time: "10:00 AM – 1:00 PM" },
+  evening: { label: "Evening", time: "4:00 PM – 7:00 PM" },
+} as const;
+
 export type Pillar = {
   day: number;
   date: string;
   mentor: string;
+  photo?: string;         // landscape — shown on md+ screens
+  photoPortrait?: string; // portrait  — shown on mobile
   tool: string;
   logoPlaceholder: string;
   outcome: string;
@@ -31,50 +36,51 @@ export type Pillar = {
   glowClass: string;
 };
 
-import openclawAsset from "@/assets/openclaw.png.asset.json";
-import claudeAsset from "@/assets/claude.png.asset.json";
-import geminiAsset from "@/assets/gemini.png.asset.json";
-
 export const LOGOS = {
-  openclaw: openclawAsset.url,
-  claude: claudeAsset.url,
-  gemini: geminiAsset.url,
+  openclaw: "/openclaw.png",
+  claude: "/claude.png",
+  gemini: "/gemini.png",
 };
 
 export const PILLARS: (Pillar & { logo: string })[] = [
   {
     day: 1,
-    date: "10 July",
-    mentor: "Mubashir",
-    tool: "OpenClaw",
-    logoPlaceholder: "<<upload>>",
-    logo: openclawAsset.url,
-    outcome: "Build autonomous AI agents that act, not just answer.",
-    duration: "Day 1 · 3 hours",
-    color: "#FF4D4D",
-    colorSoft: "#C13838",
-    glowClass: "pillar-1-glow",
-  },
-  {
-    day: 2,
-    date: "11 July",
+    date: "17 July",
     mentor: "Ali Asgar",
+    photo: "/ali-asgar.png",              // landscape image for desktop
+    photoPortrait: "/ali-asgar-portrait.png",
     tool: "Claude AI",
     logoPlaceholder: "<<upload>>",
-    logo: claudeAsset.url,
+    logo: "/claude.png",
     outcome: "Master long-context reasoning and production-grade prompt design.",
-    duration: "Day 2 · 3 hours",
+    duration: "Day 1 · 3 hours",
     color: "#D97757",
     colorSoft: "#C15F3C",
     glowClass: "pillar-2-glow",
   },
   {
-    day: 3,
-    date: "12 July",
-    mentor: "Abdul Khadar",
-    tool: "Google Gemini",
+    day: 2,
+    date: "18 July",
+    mentor: "Mubashir Mohiuddin",
+    // photo: "/mubashir.png",   ← add your image to /public/ and uncomment
+    tool: "OpenClaw",
     logoPlaceholder: "<<upload>>",
-    logo: geminiAsset.url,
+    logo: "/openclaw.png",
+    outcome: "Build autonomous AI agents that act, not just answer.",
+    duration: "Day 2 · 3 hours",
+    color: "#FF4D4D",
+    colorSoft: "#C13838",
+    glowClass: "pillar-1-glow",
+  },
+  {
+    day: 3,
+    date: "19 July",
+    mentor: "Abdul Khadar",
+    photo: "/khadar.png",
+    photoPortrait: "/khadar-potrait.png",
+    tool: "Google Omni",
+    logoPlaceholder: "<<upload>>",
+    logo: "/gemini.png",
     outcome: "Ship multimodal workflows across text, vision and voice.",
     duration: "Day 3 · 3 hours",
     color: "#4285F4",
@@ -102,6 +108,6 @@ export const PLANS = [
 ];
 
 export type PlanId = (typeof PLANS)[number]["id"];
-export type Mode = "online" | "offline";
+export type Session = keyof typeof SESSIONS;
 
 export const CATEGORIES = ["Undergraduate", "Graduate", "Working Professional"] as const;
