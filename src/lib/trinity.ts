@@ -1,7 +1,7 @@
 export const BRAND = {
   title: "TRINITY BOOTCAMP",
   subtitle: "3 Minds · 3 Days · One Future",
-  dates: "17–19 July 2026",
+  dates: "24–26 July 2026",
   org: "NeoMinds Tech Hub",
 };
 
@@ -45,7 +45,7 @@ export const LOGOS = {
 export const PILLARS: (Pillar & { logo: string })[] = [
   {
     day: 1,
-    date: "17 July",
+    date: "24 July",
     mentor: "Ali Asgar",
     photo: "/ali-asgar.png",              // landscape image for desktop
     photoPortrait: "/ali-asgar-portrait.png",
@@ -60,7 +60,7 @@ export const PILLARS: (Pillar & { logo: string })[] = [
   },
   {
     day: 2,
-    date: "18 July",
+    date: "25 July",
     mentor: "Mubashir Mohiuddin",
     // photo: "/mubashir.png",   ← add your image to /public/ and uncomment
     tool: "OpenClaw",
@@ -74,7 +74,7 @@ export const PILLARS: (Pillar & { logo: string })[] = [
   },
   {
     day: 3,
-    date: "19 July",
+    date: "26 July",
     mentor: "Abdul Khadar",
     photo: "/khadar.png",
     photoPortrait: "/khadar-potrait.png",

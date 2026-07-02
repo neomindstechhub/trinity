@@ -237,7 +237,7 @@ export function Registration({
                 Lock your seat<br className="hidden sm:block" /> in 60 seconds.
               </h2>
               <p className="mt-2 text-sm text-white/70">
-                Three days · Three mentors · One future — 17–19 July 2026
+                Three days · Three mentors · One future — 24–26 July 2026
               </p>
             </div>
           </div>

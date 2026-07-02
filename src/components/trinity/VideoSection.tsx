@@ -415,7 +415,7 @@ export function VideoSection({ pageLoading }: { pageLoading?: boolean }) {
 
               {/* Label */}
               <p className="text-[10px] uppercase tracking-[0.28em] font-semibold mb-3 text-center" style={{ color: "#3a3a3a" }}>
-                Limited seats · 17–19 July 2026
+                Limited seats · 24–26 July 2026
               </p>
 
               {/* Slide button — full phone width */}
@@ -446,7 +446,7 @@ export function VideoSection({ pageLoading }: { pageLoading?: boolean }) {
           <div className="flex items-center gap-2">
             <span className="w-4 h-px" style={{ background: `linear-gradient(to right, transparent, ${C1})` }} />
             <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-[#2e2e2e]">
-              Trinity Bootcamp · 17–19 July 2026 · NeoMinds Tech Hub
+              Trinity Bootcamp · 24–26 July 2026 · NeoMinds Tech Hub
             </span>
             <span className="w-4 h-px" style={{ background: `linear-gradient(to left, transparent, ${C3})` }} />
           </div>

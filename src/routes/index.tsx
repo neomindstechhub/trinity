@@ -23,12 +23,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Trinity Bootcamp by NeoMinds Tech Hub. Three mentors, three days, three AI tools — converging into one future. 17–19 July 2026.",
+          "Trinity Bootcamp by NeoMinds Tech Hub. Three mentors, three days, three AI tools — converging into one future. 24–26 July 2026.",
       },
       { property: "og:title", content: "Trinity Bootcamp — 3 Minds · 3 Days · One Future" },
       {
         property: "og:description",
-        content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. 17–19 July 2026.",
+        content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. 24–26 July 2026.",
       },
     ],
   }),

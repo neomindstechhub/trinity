@@ -151,7 +151,7 @@ export function Footer() {
       {/* Pre-footer CTA */}
       <div className="relative z-10 mx-auto max-w-6xl pb-16 text-center sm:pb-24">
         <p className="text-[9px] font-semibold tracking-[0.45em] text-mist sm:text-[10px] sm:tracking-[0.5em]">
-          BOOTCAMP · 17–19 JULY 2026
+          BOOTCAMP · 24–26 JULY 2026
         </p>
         <h2 className="mt-4 font-display text-3xl font-bold text-gradient-silver sm:text-5xl lg:text-6xl">
           Ready to build?

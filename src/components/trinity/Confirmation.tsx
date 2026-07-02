@@ -74,15 +74,15 @@ export function Confirmation({ name, onClose }: { name: string; onClose?: () => 
 
         {/* Color-coded Day Badges */}
         <div className="mt-8 grid grid-cols-3 gap-3">
-          <DayInfo day="Day 1" date="17 Jul" tool="Claude AI" color="#D97757" />
-          <DayInfo day="Day 2" date="18 Jul" tool="OpenClaw" color="#FF4D4D" />
-          <DayInfo day="Day 3" date="19 Jul" tool="Google Omni" color="#4285F4" />
+          <DayInfo day="Day 1" date="24 Jul" tool="Claude AI" color="#D97757" />
+          <DayInfo day="Day 2" date="25 Jul" tool="OpenClaw" color="#FF4D4D" />
+          <DayInfo day="Day 3" date="26 Jul" tool="Google Omni" color="#4285F4" />
         </div>
 
         {/* Action Buttons */}
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           <a
-            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Trinity+AI+Bootcamp&dates=20260717T043000Z/20260719T133000Z&details=Three-day+hands-on+AI+Bootcamp+by+NeoMinds+Tech+Hub.+Day+1:+Claude+AI,+Day+2:+OpenClaw,+Day+3:+Google+Omni.&location=Moguls+Court,+Basheerbagh,+Hyderabad"
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Trinity+AI+Bootcamp&dates=20260724T043000Z/20260726T133000Z&details=Three-day+hands-on+AI+Bootcamp+by+NeoMinds+Tech+Hub.+Day+1:+Claude+AI,+Day+2:+OpenClaw,+Day+3:+Google+Omni.&location=Moguls+Court,+Basheerbagh,+Hyderabad"
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 rounded-full bg-white hover:bg-white/95 text-black hover:scale-[1.02] py-3 text-[13px] font-semibold text-center transition-all active:scale-[0.98]"

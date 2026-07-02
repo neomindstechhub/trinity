@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Trinity Bootcamp — 3 Minds · 3 Days · One Future" },
-      { name: "description", content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. Three mentors, three days, three AI tools — converging into one future. 17–19 July 2026." },
+      { name: "description", content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. Three mentors, three days, three AI tools — converging into one future. 24–26 July 2026." },
       { name: "theme-color", content: "#000000" },
       /* PWA */
       { name: "mobile-web-app-capable", content: "yes" },
@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "msapplication-TileImage", content: "/logo.PNG" },
       /* OG */
       { property: "og:title", content: "Trinity Bootcamp — 3 Minds · 3 Days · One Future" },
-      { property: "og:description", content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. 17–19 July 2026." },
+      { property: "og:description", content: "A premium three-day AI bootcamp by NeoMinds Tech Hub. 24–26 July 2026." },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/logo.PNG" },
       { name: "twitter:card", content: "summary_large_image" },
