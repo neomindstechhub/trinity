@@ -27,6 +27,10 @@ ${BRAND.subtitle} — a 3-day hands-on AI bootcamp covering three cutting-edge t
 MENTORS & SCHEDULE:
 ${PILLARS.map((p) => `• Day ${p.day} (${p.date}) — ${p.mentor} teaches ${p.tool}: ${p.outcome}`).join("\n")}
 
+SESSION SLOTS (attendees pick one per day):
+• Morning slot: 10:00 AM – 1:00 PM
+• Evening slot: 4:00 PM – 7:00 PM
+
 PRICING:
 ${PLANS.map((pl) => `• ${pl.name} Pass: ₹${pl.price} — ${pl.blurb}. Includes: ${pl.features.join(", ")}.`).join("\n")}
 
